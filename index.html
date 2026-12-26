@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1eafa"><title>Fantom Gfx — Creative Links</title>
 <style>
@@ -28,6 +29,49 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#24182e;border:7px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #5b3a7514}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-note{font-size:11px;color:#988ca0;text-align:center;margin:12px 8px 0}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}.video-card{display:block;overflow:hidden;text-decoration:none;color:#40304c;background:#ffffffd9;border:1px solid #fff;border-radius:17px;box-shadow:0 8px 24px #5b3a7510}.video-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9e0f0}.video-card strong{display:block;padding:10px 11px 12px;font-size:12px;line-height:1.4}.video-status{font-size:12px;color:#8b7d91;text-align:center;padding:16px}.material-intro{background:linear-gradient(135deg,#fff 0%,#f3eafa 100%);border:1px solid #fff;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #5b3a7510}.material-intro h2{font-size:24px;color:#3c2b49;margin:5px 0}.material-intro p{font-size:13px;color:#8b7d91;margin:0}.material-group{margin:20px 0}.material-group h3{font-size:11px;letter-spacing:1.8px;color:#9a80ad;margin:0 3px 10px}.material-empty{background:#ffffffa8;border:1px dashed #d9c8e4;padding:20px;border-radius:16px;color:#93849c;text-align:center;font-size:13px}
+
+/* FANTOM GFX — light, refined portfolio */
+body{background:linear-gradient(145deg,#fffaff 0%,#fbf5ff 48%,#f2edff 100%);background-attachment:fixed}
+.wrap{perspective:none}
+.avatar{box-shadow:0 8px 22px #69427b20,0 0 0 6px #ffffffb8;transform:none}
+.profile h1{text-shadow:0 2px 12px #6b4b8210}
+.tabs{background:#f3edf9;backdrop-filter:blur(12px);box-shadow:0 7px 22px #65417f0a,inset 0 1px #fff}
+.tab{transition:background .2s ease,box-shadow .2s ease}
+.tab:hover{transform:none}
+.link,.video-intro,.material-intro,#payCard{transform:none;transition:box-shadow .22s ease,border-color .22s ease}
+.link:hover,.video-intro:hover,.material-intro:hover{transform:translateY(-2px);box-shadow:0 12px 26px #5b3a7514}
+.portfolio-hero{position:relative;margin:8px 0 22px;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px #50336a12;border:1px solid #ffffff}
+.portfolio-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.portfolio-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#25133326);pointer-events:none}
+.portfolio-hero-label{position:absolute;z-index:1;left:18px;bottom:16px;color:white;font-size:10px;letter-spacing:2px;font-weight:800;text-shadow:0 1px 8px #24132e}
+.portfolio-grid{display:grid;gap:16px}
+.portfolio-card{position:relative;display:block;text-decoration:none;color:#3c2b49;background:#fff;border:1px solid #fff;border-radius:20px;padding:8px;box-shadow:0 8px 22px #5b3a750c;transition:transform .22s ease,box-shadow .22s ease}
+.portfolio-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #50336a18}
+.portfolio-card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.portfolio-card h3{font-size:17px;margin:12px 8px 2px;letter-spacing:-.4px}
+.portfolio-card p{font-size:12px;color:#887d91;margin:0 8px 9px}
+.portfolio-card .number{position:absolute;right:15px;top:15px;background:#ffffffeb;padding:6px 9px;border-radius:99px;color:#6d4b8a;font-size:10px;font-weight:800;letter-spacing:1px}
+.portfolio-heading{font-size:10px;letter-spacing:2.2px;color:#9a87a6;margin:24px 3px 11px;font-weight:800}
+.portfolio-copy{font-size:13px;color:#887d91;margin:0 3px 17px}
+.portfolio-card:focus-visible,.tab:focus-visible,.link:focus-visible{outline:2px solid #8050b7;outline-offset:3px}
+@media(min-width:700px){.portfolio-grid{grid-template-columns:1fr 1fr}.portfolio-card:first-child{grid-column:1/-1}.portfolio-card:first-child img{aspect-ratio:2.1/1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Bright lavender finish — keep every UI surface light */
+body,.wrap{color:#3c2b49}
+.link,.material-intro,.video-intro,#payCard{background:rgba(255,255,255,.92)!important;color:#3c2b49}
+.link p,.material-intro p,.video-intro p,.portfolio-copy{color:#887d91}
+.tabs{background:#f0e9f7!important;border:1px solid #e6dced}
+.tab.active{background:#fff!important;color:#65417f!important;box-shadow:0 3px 12px #5a397a12}
+.portfolio-card{background:#fff!important;color:#3c2b49}
+.portfolio-heading,.section,.video-kicker{color:#9583a2}
+.footer{color:#9b90a2}
+@media(prefers-color-scheme:dark){body{color:#3c2b49!important;background:linear-gradient(145deg,#fffaff 0%,#fbf5ff 48%,#f2edff 100%)!important}}
+
+/* FANTOM GFX typography — Sport Break Free */
+@font-face{font-family:'Sport Break Free';src:url('Sport%20Break%20Free%20Version.otf') format('opentype');font-weight:100 900;font-style:normal;font-display:swap}
+html,body,button,input,textarea,select{font-family:'Sport Break Free',sans-serif!important}
+h1,h2,h3,.tab,.section,.video-kicker,.portfolio-heading,.portfolio-card .number{font-family:'Sport Break Free',sans-serif!important;letter-spacing:-.025em}
 </style></head>
 <body><main class="wrap">
 <div class="top"><button class="admin" id="openAdmin">✦ Manage links</button></div>
@@ -35,6 +79,7 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 <nav class="tabs" aria-label="Main navigation">
 <button class="tab active" id="linksTab" type="button" onclick="showPage('links')">Links</button>
 <button class="tab" id="videosTab" type="button" onclick="showPage('videos')">Videos <span class="yt-dot">▶</span></button>
+<button class="tab" id="portfolioTab" type="button" onclick="showPage('portfolio')">Portfolio</button>
 <button class="tab" id="materialsTab" type="button" onclick="showPage('materials')">GFX Materials</button>
 </nav>
 <section id="linksPage">
@@ -55,6 +100,19 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 <div id="videoGrid" class="video-grid"></div>
 <p class="video-note">Showing recent public uploads from your YouTube channel. Tap a thumbnail to watch on YouTube.</p>
 <div style="text-align:center;margin-top:14px"><a class="channel-link" href="https://www.youtube.com/@ig.fantom/videos" target="_blank" rel="noopener noreferrer">Browse all videos on YouTube ↗</a></div>
+</section>
+<section id="portfolioPage" class="page-hidden">
+<div class="section">SELECTED WORK · FANTOM GFX</div>
+<div class="portfolio-hero"><img src="portfolio-cover.webp" alt="Fantom GFX creative portfolio cover"><span class="portfolio-hero-label">VISUAL DESIGN · CREATIVE DIRECTION</span></div>
+<h2 style="font-size:27px;letter-spacing:-1px;color:#3c2b49;margin:0 2px 5px">A world built in pixels.</h2>
+<p class="portfolio-copy">A selection of visual experiments, fan art and creative resources by Fantom Gfx.</p>
+<div class="portfolio-heading">EXPLORE THE COLLECTION</div>
+<div class="portfolio-grid">
+<a class="portfolio-card" href="#fanart" onclick="return openPortfolioArt('fanart')"><span class="number">01 / FAN ART</span><img src="fan-art-cover.webp" alt="Fantom GFX fan art showcase"><h3>Made of Fiction</h3><p>Fan art · Cinematic worlds · Character visuals</p></a>
+<a class="portfolio-card" href="#materials" onclick="showPage('materials');return false"><span class="number">02 / RESOURCES</span><img src="materials-cover.webp" alt="Fantom GFX materials showcase"><h3>GFX Materials</h3><p>Fonts · Backgrounds · Overlays · PNGs</p></a>
+</div>
+<div class="portfolio-heading">THE CREATIVE NOTE</div>
+<div class="material-intro"><div class="video-kicker">FANTOM GFX / ARTIST STATEMENT</div><h2>Not just fan art. A different vision.</h2><p>Reimagining the worlds, characters and moments that inspire me — one frame at a time.</p></div>
 </section>
 <section id="materialsPage" class="page-hidden">
 <div class="material-intro"><div class="video-kicker">FANTOM GFX / RESOURCE VAULT</div><h2>GFX Materials.</h2><p>Useful resources for designers and editors — presets, overlays, fonts, PNGs, project files and more.</p></div>
@@ -105,15 +163,18 @@ function validNewResource(){let title=$("newTitle").value.trim(),url=$("newUrl")
 $("addMaterial").onclick=()=>{const x=validNewResource();if(!x)return;x.category=$("newCategory").value;x.icon="✦";data.materials.push(x);$("newTitle").value=$("newUrl").value=$("newDesc").value="";save();$("materialsTab").click()};
 $("addLink").onclick=()=>{let title=$("newTitle").value.trim(),url=$("newUrl").value.trim(),desc=$("newDesc").value.trim();if(!title||!url){alert("Add a title and URL first.");return}try{new URL(url)}catch(e){alert("Please enter a valid full URL, including https://");return}let pay=/upi:|razorpay|paytm|phonepe|gpay|payment/i.test(title+" "+url);(pay?data.payments:data.links).push({title,url,desc,kind:pay?"pay":"social",icon:pay?"₹":title.slice(0,2).toUpperCase()});$("newTitle").value=$("newUrl").value=$("newDesc").value="";save()};
 function showPage(page){
- const videos=page==="videos",materials=page==="materials";
- $("linksPage").classList.toggle("page-hidden",videos||materials);
+ const videos=page==="videos",materials=page==="materials",portfolio=page==="portfolio";
+ $("linksPage").classList.toggle("page-hidden",videos||materials||portfolio);
  $("videosPage").classList.toggle("page-hidden",!videos);
  $("materialsPage").classList.toggle("page-hidden",!materials);
- $("linksTab").classList.toggle("active",!videos&&!materials);
+ $("portfolioPage").classList.toggle("page-hidden",!portfolio);
+ $("linksTab").classList.toggle("active",!videos&&!materials&&!portfolio);
  $("videosTab").classList.toggle("active",videos);
+ $("portfolioTab").classList.toggle("active",portfolio);
  $("materialsTab").classList.toggle("active",materials);
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function openPortfolioArt(){showPage("portfolio");return false;}
 async function loadYouTubeVideos(){
  const status=$("videoStatus"),grid=$("videoGrid");
  if(!status||!grid)return;
