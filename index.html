@@ -27,7 +27,7 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 .channel-link{display:inline-block;color:#fff;text-decoration:none;background:#8050b7;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:750}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#24182e;border:7px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #5b3a7514}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-note{font-size:11px;color:#988ca0;text-align:center;margin:12px 8px 0}.material-intro{background:linear-gradient(135deg,#fff 0%,#f3eafa 100%);border:1px solid #fff;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #5b3a7510}.material-intro h2{font-size:24px;color:#3c2b49;margin:5px 0}.material-intro p{font-size:13px;color:#8b7d91;margin:0}.material-group{margin:20px 0}.material-group h3{font-size:11px;letter-spacing:1.8px;color:#9a80ad;margin:0 3px 10px}.material-empty{background:#ffffffa8;border:1px dashed #d9c8e4;padding:20px;border-radius:16px;color:#93849c;text-align:center;font-size:13px}
+.video-note{font-size:11px;color:#988ca0;text-align:center;margin:12px 8px 0}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}.video-card{display:block;overflow:hidden;text-decoration:none;color:#40304c;background:#ffffffd9;border:1px solid #fff;border-radius:17px;box-shadow:0 8px 24px #5b3a7510}.video-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9e0f0}.video-card strong{display:block;padding:10px 11px 12px;font-size:12px;line-height:1.4}.video-status{font-size:12px;color:#8b7d91;text-align:center;padding:16px}.material-intro{background:linear-gradient(135deg,#fff 0%,#f3eafa 100%);border:1px solid #fff;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #5b3a7510}.material-intro h2{font-size:24px;color:#3c2b49;margin:5px 0}.material-intro p{font-size:13px;color:#8b7d91;margin:0}.material-group{margin:20px 0}.material-group h3{font-size:11px;letter-spacing:1.8px;color:#9a80ad;margin:0 3px 10px}.material-empty{background:#ffffffa8;border:1px dashed #d9c8e4;padding:20px;border-radius:16px;color:#93849c;text-align:center;font-size:13px}
 </style></head>
 <body><main class="wrap">
 <div class="top"><button class="admin" id="openAdmin">✦ Manage links</button></div>
@@ -51,8 +51,10 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 <section id="videosPage" class="page-hidden">
 <div class="section">LATEST VIDEOS · YOUTUBE</div>
 <div class="video-intro"><div class="video-kicker">FANTOM GFX / CHANNEL</div><h2>Watch my latest work.</h2><p>New public uploads from my YouTube channel appear here automatically.</p><a class="channel-link" href="https://youtube.com/@ig.fantom" target="_blank" rel="noopener noreferrer">Visit YouTube channel ↗</a></div>
-<div class="video-intro" style="text-align:center;margin-top:14px"><div class="video-kicker">EXPLORE THE CHANNEL</div><h2>See all my uploads.</h2><p>Open the Videos tab on YouTube to browse the latest public uploads from Fantom Gfx.</p><a class="channel-link" href="https://www.youtube.com/@ig.fantom/videos" target="_blank" rel="noopener noreferrer">Browse latest videos ↗</a></div>
-<p class="video-note">YouTube opens the channel directly, so playback and availability are handled by YouTube.</p>
+<div id="videoStatus" class="video-status">Loading latest uploads…</div>
+<div id="videoGrid" class="video-grid"></div>
+<p class="video-note">Showing recent public uploads from your YouTube channel. Tap a thumbnail to watch on YouTube.</p>
+<div style="text-align:center;margin-top:14px"><a class="channel-link" href="https://www.youtube.com/@ig.fantom/videos" target="_blank" rel="noopener noreferrer">Browse all videos on YouTube ↗</a></div>
 </section>
 <section id="materialsPage" class="page-hidden">
 <div class="material-intro"><div class="video-kicker">FANTOM GFX / RESOURCE VAULT</div><h2>GFX Materials.</h2><p>Useful resources for designers and editors — presets, overlays, fonts, PNGs, project files and more.</p></div>
@@ -112,5 +114,35 @@ function showPage(page){
  $("materialsTab").classList.toggle("active",materials);
  window.scrollTo({top:0,behavior:"smooth"});
 }
+async function loadYouTubeVideos(){
+ const status=$("videoStatus"),grid=$("videoGrid");
+ if(!status||!grid)return;
+ const feed="https://www.youtube.com/feeds/videos.xml?channel_id=UCvsO5BYPpbsDR6sbQEGubbg";
+ const proxy="https://api.allorigins.win/raw?url="+encodeURIComponent(feed);
+ try{
+  const response=await fetch(proxy,{cache:"no-store"});
+  if(!response.ok)throw new Error("Feed request failed");
+  const xmlText=await response.text();
+  const xml=new DOMParser().parseFromString(xmlText,"text/xml");
+  if(xml.querySelector("parsererror"))throw new Error("Could not read the YouTube feed");
+  const entries=[...xml.querySelectorAll("entry")];
+  if(!entries.length)throw new Error("No public uploads were found");
+  grid.innerHTML="";
+  entries.slice(0,15).forEach(entry=>{
+   const title=entry.querySelector("title")?.textContent||"YouTube video";
+   const videoId=entry.getElementsByTagNameNS("*","videoId")[0]?.textContent;
+   const link=entry.querySelector("link[rel='alternate']")?.getAttribute("href")||(videoId?"https://www.youtube.com/watch?v="+videoId:"#");
+   const thumb=videoId?"https://i.ytimg.com/vi/"+videoId+"/hqdefault.jpg":"";
+   const a=document.createElement("a");a.className="video-card";a.href=link;a.target="_blank";a.rel="noopener noreferrer";
+   const img=document.createElement("img");img.loading="lazy";img.src=thumb;img.alt=title;
+   const label=document.createElement("strong");label.textContent=title;
+   a.append(img,label);grid.append(a);
+  });
+  status.textContent="LATEST UPLOADS · "+entries.length+" VIDEOS";
+ }catch(error){
+  status.textContent="We couldn't load the video feed right now. You can still browse your channel below.";
+ }
+}
 render();
+loadYouTubeVideos();
 </script></body></html>
