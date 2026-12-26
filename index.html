@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1eafa"><title>Fantom Gfx — Creative Links</title>
 <style>
@@ -67,11 +69,6 @@ body,.wrap{color:#3c2b49}
 .portfolio-heading,.section,.video-kicker{color:#9583a2}
 .footer{color:#9b90a2}
 @media(prefers-color-scheme:dark){body{color:#3c2b49!important;background:linear-gradient(145deg,#fffaff 0%,#fbf5ff 48%,#f2edff 100%)!important}}
-
-/* FANTOM GFX typography — Sport Break Free */
-@font-face{font-family:'Sport Break Free';src:url('Sport%20Break%20Free%20Version.otf') format('opentype');font-weight:100 900;font-style:normal;font-display:swap}
-html,body,button,input,textarea,select{font-family:'Sport Break Free',sans-serif!important}
-h1,h2,h3,.tab,.section,.video-kicker,.portfolio-heading,.portfolio-card .number{font-family:'Sport Break Free',sans-serif!important;letter-spacing:-.025em}
 </style></head>
 <body><main class="wrap">
 <div class="top"><button class="admin" id="openAdmin">✦ Manage links</button></div>
@@ -207,3 +204,48 @@ async function loadYouTubeVideos(){
 render();
 loadYouTubeVideos();
 </script></body></html>
+<style>
+/* FANTOM GFX — subtle 3D details, bright lavender theme */
+:root { --depth-shadow: 0 18px 38px rgba(77,48,103,.13), 0 4px 12px rgba(77,48,103,.06); }
+html, body, button, input, textarea, select { font-family: 'Space Grotesk', sans-serif !important; }
+.wrap { perspective: 1100px; }
+.profile { transform-style: preserve-3d; }
+.avatar {
+  transform: translateZ(24px);
+  box-shadow: 0 18px 28px rgba(88,55,116,.20), 0 0 0 7px rgba(255,255,255,.78);
+}
+h1 { text-shadow: 0 2px 0 #fff, 0 7px 18px rgba(91,58,117,.10); }
+.tabs {
+  box-shadow: 0 12px 24px rgba(91,58,117,.10), inset 0 1px 0 rgba(255,255,255,.85);
+  transform: translateZ(10px);
+}
+.tab { transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+.tab:hover { transform: translateY(-3px); }
+.tab.active { box-shadow: 0 7px 16px rgba(81,51,99,.15), inset 0 1px 0 #fff; }
+.link, .video-intro, .material-intro, #payCard, .portfolio-hero, .portfolio-card, .video-card {
+  transform-style: preserve-3d;
+  box-shadow: var(--depth-shadow);
+}
+.link:hover, .video-intro:hover, .material-intro:hover {
+  transform: translateY(-4px) rotateX(1deg);
+  box-shadow: 0 20px 34px rgba(77,48,103,.16);
+}
+.ico { box-shadow: inset 0 2px 4px rgba(255,255,255,.85), 0 5px 10px rgba(91,58,117,.10); }
+.portfolio-hero { box-shadow: 0 18px 36px rgba(77,48,103,.16); }
+.portfolio-hero img { transform: scale(1.015); }
+.portfolio-card {
+  transition: transform .28s ease, box-shadow .28s ease;
+  box-shadow: 0 12px 26px rgba(77,48,103,.12), 0 3px 8px rgba(77,48,103,.06);
+}
+.portfolio-card:hover {
+  transform: translateY(-7px) rotateX(2deg) rotateY(-1deg);
+  box-shadow: 0 24px 42px rgba(77,48,103,.19);
+}
+.portfolio-card img { box-shadow: 0 5px 14px rgba(77,48,103,.10); }
+.video-card { transition: transform .24s ease, box-shadow .24s ease; }
+.video-card:hover { transform: translateY(-5px) rotateX(1deg); box-shadow: 0 18px 32px rgba(77,48,103,.16); }
+#payCard img { box-shadow: 0 10px 24px rgba(67,38,80,.13); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
