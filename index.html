@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1eafa"><title>Fantom Gfx — Creative Links</title>
+<style>
+:root{--bg:#f4f0fa;--panel:#fff;--line:#e7dced;--purple:#8050b7;--deep:#321644;--text:#30263a;--muted:#887d91;--pink:#f0d9ec;--lav:#e7dcf5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f9f3f4 0%,#f1eafa 48%,#e9e3f7 100%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(100% - 32px,620px);margin:0 auto;padding:30px 0 42px}.top{display:flex;justify-content:flex-end}.admin{border:1px solid #e4d8eb;background:#ffffffb8;color:#5b456d;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 5px 18px #60447b0c}
+.profile{text-align:center;margin:18px 0 28px}.avatar{width:102px;height:102px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(145deg,#3b2448,#76518d 65%,#c6a9d4);box-shadow:0 10px 30px #69427b30;border:5px solid #ffffff;font-size:34px;font-weight:850;letter-spacing:-3px;color:white;overflow:hidden}
+h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750;color:#3c2b49}.tag{color:#866c97;margin:4px 0 0;font-size:11px;letter-spacing:2.5px;font-weight:750}
+.bio{color:#8b7d91;font-size:13px;margin:11px auto 0;max-width:390px}
+.section{font-size:10px;letter-spacing:2.2px;color:#9a87a6;margin:25px 3px 11px;font-weight:850}.links{display:grid;gap:11px}.link{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--text);padding:14px 16px;border:1px solid #ffffff;background:rgba(255,255,255,.78);border-radius:19px;box-shadow:0 8px 24px #5b3a7510;transition:transform .2s,box-shadow .2s,border-color .2s}.link:hover{transform:translateY(-2px);border-color:#d6c2e5;box-shadow:0 12px 27px #5b3a7519}.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#eee4f7,#e1d0f0);color:#68438b;font-weight:850;font-size:14px}.ltxt{flex:1}.ltitle{font-weight:750;color:#40304c}.ldesc{font-size:12px;color:#988ca0}.arr{color:#a28ab2;font-size:20px}.footer{text-align:center;color:#a296aa;font-size:11px;margin-top:29px;letter-spacing:1px}
+#payCard{display:block;text-align:center;background:linear-gradient(145deg,#fff,#f6effb);border:1px solid #fff;padding:20px;border-radius:23px;box-shadow:0 10px 28px #5b3a7510}#payCard img{display:block;width:min(100%,290px);margin:12px auto;border-radius:15px;background:white;padding:9px;box-shadow:0 4px 18px #43265010}
+.overlay{position:fixed;inset:0;background:#34244066;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.open{display:flex}.modal{width:min(100%,510px);max-height:90vh;overflow:auto;background:#fffaff;border:1px solid #e9dff0;border-radius:24px;padding:22px;box-shadow:0 20px 90px #30203a30}.modal h2{margin:0 0 5px;color:#3c2b49}.hint{font-size:12px;color:var(--muted);margin:0 0 17px}label{display:block;font-size:12px;color:#776783;margin:12px 0 5px}input,textarea{width:100%;border:1px solid #e3d8eb;border-radius:12px;background:#fff;color:#3c2b49;padding:11px;font:inherit}input:focus,textarea:focus{outline:2px solid #d8c0e8}textarea{min-height:65px;resize:vertical}.row{display:flex;gap:9px}.row>*{flex:1}.actions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 15px;background:#8050b7;color:white;font-weight:750;cursor:pointer}.btn.alt{background:#f0e8f5;border:1px solid #e1d4e9;color:#624b73}.items{display:grid;gap:8px;margin-top:13px}.item{display:flex;align-items:center;gap:8px;background:#faf7fc;border:1px solid #eadff0;padding:9px;border-radius:12px}.item span{flex:1;font-size:13px}.item button{border:0;border-radius:8px;background:#eee4f4;color:#5b456d;padding:7px 9px;cursor:pointer}.notice{font-size:11px;color:#9a8da2;margin-top:13px}
+@media(min-width:700px){.wrap{padding-top:42px}.profile{margin-top:20px}.links{gap:13px}}
+ 
+.tabs{display:flex;gap:8px;justify-content:center;margin:22px auto 23px;padding:5px;width:max-content;max-width:100%;background:#e9e0f0;border:1px solid #e1d5e9;border-radius:16px}
+.tab{border:0;border-radius:12px;padding:10px 24px;background:transparent;color:#806e8b;font:700 13px inherit;cursor:pointer}
+.tab.active{background:#fff;color:#65417f;box-shadow:0 4px 14px #51336316}
+.yt-dot{font-size:10px;margin-left:4px;color:#9a69ba}
+.page-hidden{display:none}
+.video-intro{background:linear-gradient(135deg,#fff 0%,#f3eafa 100%);border:1px solid #fff;border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 8px 24px #5b3a7510}
+.video-kicker{font-size:10px;letter-spacing:2px;font-weight:850;color:#9a80ad}
+.video-intro h2{font-size:25px;letter-spacing:-.8px;color:#3c2b49;margin:7px 0 4px}
+.video-intro p{font-size:13px;color:#8b7d91;margin:0 0 13px}
+.channel-link{display:inline-block;color:#fff;text-decoration:none;background:#8050b7;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:750}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#24182e;border:7px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #5b3a7514}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-note{font-size:11px;color:#988ca0;text-align:center;margin:12px 8px 0}
+</style></head>
+<body><main class="wrap">
+<div class="top"><button class="admin" id="openAdmin">✦ Manage links</button></div>
+<header class="profile"><div class="avatar"><img id="avatarImage" src="profile.webp" alt="Fantom Gfx profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div><h1 id="name">Fantom Gfx</h1><div class="tag" id="tagline">VISUAL DESIGNER  ·  DIGITAL CREATOR</div><p class="bio" id="bio">A little space for my designs, projects and things I create.</p></header>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" id="linksTab" type="button" onclick="showPage('links')">Links</button>
+<button class="tab" id="videosTab" type="button" onclick="showPage('videos')">Videos <span class="yt-dot">▶</span></button>
+</nav>
+<section id="linksPage">
+<div class="section">FIND ME AROUND THE WEB</div><section class="links" id="links"></section>
+<div class="section" id="payHeading">SUPPORT MY WORK</div>
+<div id="payCard" class="link" style="display:block;text-align:center">
+  <div style="font-weight:750;margin-bottom:10px">Support Fantom Gfx</div>
+  <img src="payment-qr.png" alt="Fantom Gfx UPI payment QR code" style="display:block;width:min(100%,290px);margin:0 auto 12px;border-radius:14px;background:white;padding:8px">
+  <div style="font-size:13px;color:#887d91">UPI ID: <strong style="color:#493456">fantxm144p@okaxis</strong></div>
+  <button class="admin" style="margin-top:12px;background:#f0e8f5;border:1px solid #e1d4e9;color:#624b73" onclick="navigator.clipboard.writeText('fantxm144p@okaxis').then(()=>alert('UPI ID copied'))">Copy UPI ID</button>
+</div>
+<section class="links" id="payments"></section>
+</section>
+<section id="videosPage" class="page-hidden">
+<div class="section">LATEST VIDEOS · YOUTUBE</div>
+<div class="video-intro"><div class="video-kicker">FANTOM GFX / CHANNEL</div><h2>Watch my latest work.</h2><p>New public uploads from my YouTube channel appear here automatically.</p><a class="channel-link" href="https://youtube.com/@ig.fantom" target="_blank" rel="noopener noreferrer">Visit YouTube channel ↗</a></div>
+<div class="video-frame"><iframe title="Latest Fantom Gfx YouTube videos" src="https://www.youtube.com/embed/videoseries?list=UUvsO5BYPpbsDR6sbQEGubbg" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p class="video-note">This playlist is linked to your channel's automatic uploads list. YouTube controls the video thumbnails and playback.</p>
+</section>
+<footer class="footer">MADE WITH CREATIVITY · © <span id="year"></span></footer>
+</main>
+<div class="overlay" id="overlay"><div class="modal">
+<h2>Personal page settings</h2><p class="hint">Edit your profile and links. Your supplied profile photo is displayed above. Changes are saved in this browser on this device.</p>
+<label>Display name</label><input id="fName" placeholder="Your name">
+<label>Short tagline</label><input id="fTag" placeholder="VISUAL DESIGNER  ·  DIGITAL CREATOR">
+<label>Bio</label><textarea id="fBio"></textarea>
+<div class="row"><div><label>Fallback initials</label><input id="fAvatar" maxlength="3"></div><div><label>Profile accent</label><input id="fColor" type="color" value="#a855f7"></div></div>
+<label>New link title</label><input id="newTitle" placeholder="Instagram / Portfolio / YouTube">
+<label>Link URL</label><input id="newUrl" placeholder="https://...">
+<label>Small description (optional)</label><input id="newDesc" placeholder="Follow my latest work">
+<div class="actions"><button class="btn" id="addLink">+ Add link</button><button class="btn alt" id="closeAdmin">Close</button></div>
+<div class="items" id="manageItems"></div>
+<p class="notice">Tip: use full URLs including https://. This starter saves settings locally; to publish changes for every visitor, update the site data and redeploy it.</p>
+</div></div>
+<script>
+const defaults={name:"Fantom Gfx",tagline:"VISUAL DESIGNER  ·  DIGITAL CREATOR",bio:"A little space for my designs, projects and things I create.",avatar:"FG",color:"#8050b7",links:[
+{title:"Instagram",url:"https://www.instagram.com/ig.f4ntxm/",desc:"Follow my latest designs and updates",kind:"social",icon:"IG"},
+{title:"Telegram",url:"https://t.me/fantomgfx",desc:"Join the Fantom Gfx community",kind:"social",icon:"TG"},
+{title:"YouTube",url:"https://youtube.com/@ig.fantom",desc:"Videos and creative content",kind:"social",icon:"YT"}
+],payments:[{title:"Pay via UPI",url:"upi://pay?pa=fantxm144p@okaxis&pn=Fantom%20Gfx",desc:"Open your UPI app to pay",kind:"pay",icon:"₹"}]};
+let data;try{data=JSON.parse(localStorage.getItem("fantomPageData"))||defaults}catch(e){data=defaults}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("fantomPageData",JSON.stringify(data));render()}
+function render(){
+$("name").textContent=data.name;$("tagline").textContent=data.tagline;$("bio").textContent=data.bio;document.documentElement.style.setProperty("--purple",data.color||"#a855f7");$("year").textContent=new Date().getFullYear();
+for(const [id,arr] of [["links",data.links],["payments",data.payments]]){$(id).innerHTML="";arr.forEach(x=>{let a=document.createElement("a");a.className="link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.innerHTML=`<span class="ico">${(x.icon||x.title.slice(0,2)).replace(/[&<>"]/g,"")}</span><span class="ltxt"><span class="ltitle"></span><br><span class="ldesc"></span></span><span class="arr">↗</span>`;a.querySelector(".ltitle").textContent=x.title;a.querySelector(".ldesc").textContent=x.desc||"";$(id).append(a)})}
+$("payHeading").style.display="block";$("payments").style.display=data.payments.length?"grid":"none";renderManager()
+}
+function renderManager(){$("manageItems").innerHTML="";[...data.links,...data.payments].forEach((x,i)=>{let d=document.createElement("div");d.className="item";let s=document.createElement("span");s.textContent=x.title+" — "+x.url;let b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{let all=[...data.links,...data.payments];let target=all[i];let arr=target.kind==="pay"?data.payments:data.links;arr.splice(arr.indexOf(target),1);save()};d.append(s,b);$("manageItems").append(d)})}
+$("openAdmin").onclick=()=>{$("fName").value=data.name;$("fTag").value=data.tagline;$("fBio").value=data.bio;$("fAvatar").value=data.avatar;$("fColor").value=data.color;$("overlay").classList.add("open")};
+$("closeAdmin").onclick=()=>{$("overlay").classList.remove("open");data.name=$("fName").value.trim()||"FANTOM";data.tagline=$("fTag").value;data.bio=$("fBio").value;data.avatar=$("fAvatar").value||"FG";data.color=$("fColor").value;save()};
+$("addLink").onclick=()=>{let title=$("newTitle").value.trim(),url=$("newUrl").value.trim(),desc=$("newDesc").value.trim();if(!title||!url){alert("Add a title and URL first.");return}try{new URL(url)}catch(e){alert("Please enter a valid full URL, including https://");return}let pay=/upi:|razorpay|paytm|phonepe|gpay|payment/i.test(title+" "+url);(pay?data.payments:data.links).push({title,url,desc,kind:pay?"pay":"social",icon:pay?"₹":title.slice(0,2).toUpperCase()});$("newTitle").value=$("newUrl").value=$("newDesc").value="";save()};
+function showPage(page){
+ const videos=page==="videos";
+ $("linksPage").classList.toggle("page-hidden",videos);
+ $("videosPage").classList.toggle("page-hidden",!videos);
+ $("linksTab").classList.toggle("active",!videos);
+ $("videosTab").classList.toggle("active",videos);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+render();
+</script></body></html>
