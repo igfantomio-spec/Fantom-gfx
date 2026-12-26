@@ -27,7 +27,7 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 .channel-link{display:inline-block;color:#fff;text-decoration:none;background:#8050b7;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:750}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#24182e;border:7px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #5b3a7514}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-note{font-size:11px;color:#988ca0;text-align:center;margin:12px 8px 0}
+.video-note{font-size:11px;color:#988ca0;text-align:center;margin:12px 8px 0}.material-intro{background:linear-gradient(135deg,#fff 0%,#f3eafa 100%);border:1px solid #fff;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #5b3a7510}.material-intro h2{font-size:24px;color:#3c2b49;margin:5px 0}.material-intro p{font-size:13px;color:#8b7d91;margin:0}.material-group{margin:20px 0}.material-group h3{font-size:11px;letter-spacing:1.8px;color:#9a80ad;margin:0 3px 10px}.material-empty{background:#ffffffa8;border:1px dashed #d9c8e4;padding:20px;border-radius:16px;color:#93849c;text-align:center;font-size:13px}
 </style></head>
 <body><main class="wrap">
 <div class="top"><button class="admin" id="openAdmin">✦ Manage links</button></div>
@@ -35,6 +35,7 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 <nav class="tabs" aria-label="Main navigation">
 <button class="tab active" id="linksTab" type="button" onclick="showPage('links')">Links</button>
 <button class="tab" id="videosTab" type="button" onclick="showPage('videos')">Videos <span class="yt-dot">▶</span></button>
+<button class="tab" id="materialsTab" type="button" onclick="showPage('materials')">GFX Materials</button>
 </nav>
 <section id="linksPage">
 <div class="section">FIND ME AROUND THE WEB</div><section class="links" id="links"></section>
@@ -50,8 +51,13 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 <section id="videosPage" class="page-hidden">
 <div class="section">LATEST VIDEOS · YOUTUBE</div>
 <div class="video-intro"><div class="video-kicker">FANTOM GFX / CHANNEL</div><h2>Watch my latest work.</h2><p>New public uploads from my YouTube channel appear here automatically.</p><a class="channel-link" href="https://youtube.com/@ig.fantom" target="_blank" rel="noopener noreferrer">Visit YouTube channel ↗</a></div>
-<div class="video-frame"><iframe title="Latest Fantom Gfx YouTube videos" src="https://www.youtube.com/embed/videoseries?list=UUvsO5BYPpbsDR6sbQEGubbg" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p class="video-note">This playlist is linked to your channel's automatic uploads list. YouTube controls the video thumbnails and playback.</p>
+<div class="video-intro" style="text-align:center;margin-top:14px"><div class="video-kicker">EXPLORE THE CHANNEL</div><h2>See all my uploads.</h2><p>Open the Videos tab on YouTube to browse the latest public uploads from Fantom Gfx.</p><a class="channel-link" href="https://www.youtube.com/@ig.fantom/videos" target="_blank" rel="noopener noreferrer">Browse latest videos ↗</a></div>
+<p class="video-note">YouTube opens the channel directly, so playback and availability are handled by YouTube.</p>
+</section>
+<section id="materialsPage" class="page-hidden">
+<div class="material-intro"><div class="video-kicker">FANTOM GFX / RESOURCE VAULT</div><h2>GFX Materials.</h2><p>Useful resources for designers and editors — presets, overlays, fonts, PNGs, project files and more.</p></div>
+<div id="materialsList"></div>
+<div class="material-empty" id="materialsEmpty">Your resource collection is waiting. Add your first GFX material link from Manage links.</div>
 </section>
 <footer class="footer">MADE WITH CREATIVITY · © <span id="year"></span></footer>
 </main>
@@ -62,9 +68,10 @@ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;margin:0;font-weight:750
 <label>Bio</label><textarea id="fBio"></textarea>
 <div class="row"><div><label>Fallback initials</label><input id="fAvatar" maxlength="3"></div><div><label>Profile accent</label><input id="fColor" type="color" value="#a855f7"></div></div>
 <label>New link title</label><input id="newTitle" placeholder="Instagram / Portfolio / YouTube">
+<label>GFX material category</label><select id="newCategory"><option>Presets & LUTs</option><option>Overlays & Effects</option><option>Fonts & Typography</option><option>PNG & Renders</option><option>Project Files & Templates</option><option>Textures & Backgrounds</option><option>Other Resources</option></select>
 <label>Link URL</label><input id="newUrl" placeholder="https://...">
 <label>Small description (optional)</label><input id="newDesc" placeholder="Follow my latest work">
-<div class="actions"><button class="btn" id="addLink">+ Add link</button><button class="btn alt" id="closeAdmin">Close</button></div>
+<div class="actions"><button class="btn" id="addLink">+ Add link</button><button class="btn alt" id="addMaterial">+ Add GFX material</button><button class="btn alt" id="closeAdmin">Close</button></div>
 <div class="items" id="manageItems"></div>
 <p class="notice">Tip: use full URLs including https://. This starter saves settings locally; to publish changes for every visitor, update the site data and redeploy it.</p>
 </div></div>
@@ -73,25 +80,36 @@ const defaults={name:"Fantom Gfx",tagline:"VISUAL DESIGNER  ·  DIGITAL CREATOR"
 {title:"Instagram",url:"https://www.instagram.com/ig.f4ntxm/",desc:"Follow my latest designs and updates",kind:"social",icon:"IG"},
 {title:"Telegram",url:"https://t.me/fantomgfx",desc:"Join the Fantom Gfx community",kind:"social",icon:"TG"},
 {title:"YouTube",url:"https://youtube.com/@ig.fantom",desc:"Videos and creative content",kind:"social",icon:"YT"}
-],payments:[{title:"Pay via UPI",url:"upi://pay?pa=fantxm144p@okaxis&pn=Fantom%20Gfx",desc:"Open your UPI app to pay",kind:"pay",icon:"₹"}]};
+],materials:[],payments:[{title:"Pay via UPI",url:"upi://pay?pa=fantxm144p@okaxis&pn=Fantom%20Gfx",desc:"Open your UPI app to pay",kind:"pay",icon:"₹"}]};
 let data;try{data=JSON.parse(localStorage.getItem("fantomPageData"))||defaults}catch(e){data=defaults}
+if(!Array.isArray(data.materials))data.materials=[];
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("fantomPageData",JSON.stringify(data));render()}
 function render(){
 $("name").textContent=data.name;$("tagline").textContent=data.tagline;$("bio").textContent=data.bio;document.documentElement.style.setProperty("--purple",data.color||"#a855f7");$("year").textContent=new Date().getFullYear();
 for(const [id,arr] of [["links",data.links],["payments",data.payments]]){$(id).innerHTML="";arr.forEach(x=>{let a=document.createElement("a");a.className="link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.innerHTML=`<span class="ico">${(x.icon||x.title.slice(0,2)).replace(/[&<>"]/g,"")}</span><span class="ltxt"><span class="ltitle"></span><br><span class="ldesc"></span></span><span class="arr">↗</span>`;a.querySelector(".ltitle").textContent=x.title;a.querySelector(".ldesc").textContent=x.desc||"";$(id).append(a)})}
-$("payHeading").style.display="block";$("payments").style.display=data.payments.length?"grid":"none";renderManager()
+$("payHeading").style.display="block";$("payments").style.display=data.payments.length?"grid":"none";renderMaterials();renderManager()
 }
-function renderManager(){$("manageItems").innerHTML="";[...data.links,...data.payments].forEach((x,i)=>{let d=document.createElement("div");d.className="item";let s=document.createElement("span");s.textContent=x.title+" — "+x.url;let b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{let all=[...data.links,...data.payments];let target=all[i];let arr=target.kind==="pay"?data.payments:data.links;arr.splice(arr.indexOf(target),1);save()};d.append(s,b);$("manageItems").append(d)})}
+function renderMaterials(){
+ const host=$("materialsList");host.innerHTML="";
+ const cats=["Presets & LUTs","Overlays & Effects","Fonts & Typography","PNG & Renders","Project Files & Templates","Textures & Backgrounds","Other Resources"];
+ cats.forEach(cat=>{const items=data.materials.filter(x=>x.category===cat);if(!items.length)return;const group=document.createElement("section");group.className="material-group";const h=document.createElement("h3");h.textContent=cat.toUpperCase();const list=document.createElement("div");list.className="links";items.forEach(x=>{const a=document.createElement("a");a.className="link";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";const ico=document.createElement("span");ico.className="ico";ico.textContent=x.icon||"✦";const txt=document.createElement("span");txt.className="ltxt";const title=document.createElement("span");title.className="ltitle";title.textContent=x.title;const desc=document.createElement("span");desc.className="ldesc";desc.textContent=x.desc||"Open resource";txt.append(title,document.createElement("br"),desc);const arrow=document.createElement("span");arrow.className="arr";arrow.textContent="↗";a.append(ico,txt,arrow);list.append(a)});group.append(h,list);host.append(group)});
+ $("materialsEmpty").style.display=data.materials.length?"none":"block";
+}
+function renderManager(){$("manageItems").innerHTML="";[...data.links.map(x=>({...x,_type:"link"})),...data.payments.map(x=>({...x,_type:"pay"})),...data.materials.map(x=>({...x,_type:"material"}))].forEach(x=>{let d=document.createElement("div");d.className="item";let s=document.createElement("span");s.textContent=(x._type==="material"?"[GFX] "+x.category+" · ":"")+x.title+" — "+x.url;let b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{let arr=x._type==="material"?data.materials:x._type==="pay"?data.payments:data.links;let idx=arr.findIndex(v=>v.title===x.title&&v.url===x.url);if(idx>=0)arr.splice(idx,1);save()};d.append(s,b);$("manageItems").append(d)})}
 $("openAdmin").onclick=()=>{$("fName").value=data.name;$("fTag").value=data.tagline;$("fBio").value=data.bio;$("fAvatar").value=data.avatar;$("fColor").value=data.color;$("overlay").classList.add("open")};
 $("closeAdmin").onclick=()=>{$("overlay").classList.remove("open");data.name=$("fName").value.trim()||"FANTOM";data.tagline=$("fTag").value;data.bio=$("fBio").value;data.avatar=$("fAvatar").value||"FG";data.color=$("fColor").value;save()};
+function validNewResource(){let title=$("newTitle").value.trim(),url=$("newUrl").value.trim(),desc=$("newDesc").value.trim();if(!title||!url){alert("Add a title and URL first.");return null}try{new URL(url)}catch(e){alert("Please enter a valid full URL, including https://");return null}return {title,url,desc}}
+$("addMaterial").onclick=()=>{const x=validNewResource();if(!x)return;x.category=$("newCategory").value;x.icon="✦";data.materials.push(x);$("newTitle").value=$("newUrl").value=$("newDesc").value="";save();$("materialsTab").click()};
 $("addLink").onclick=()=>{let title=$("newTitle").value.trim(),url=$("newUrl").value.trim(),desc=$("newDesc").value.trim();if(!title||!url){alert("Add a title and URL first.");return}try{new URL(url)}catch(e){alert("Please enter a valid full URL, including https://");return}let pay=/upi:|razorpay|paytm|phonepe|gpay|payment/i.test(title+" "+url);(pay?data.payments:data.links).push({title,url,desc,kind:pay?"pay":"social",icon:pay?"₹":title.slice(0,2).toUpperCase()});$("newTitle").value=$("newUrl").value=$("newDesc").value="";save()};
 function showPage(page){
- const videos=page==="videos";
- $("linksPage").classList.toggle("page-hidden",videos);
+ const videos=page==="videos",materials=page==="materials";
+ $("linksPage").classList.toggle("page-hidden",videos||materials);
  $("videosPage").classList.toggle("page-hidden",!videos);
- $("linksTab").classList.toggle("active",!videos);
+ $("materialsPage").classList.toggle("page-hidden",!materials);
+ $("linksTab").classList.toggle("active",!videos&&!materials);
  $("videosTab").classList.toggle("active",videos);
+ $("materialsTab").classList.toggle("active",materials);
  window.scrollTo({top:0,behavior:"smooth"});
 }
 render();
